@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
     [Header("Flap Config")]
     [SerializeField] private float flapForce;
     [SerializeField] private float gravityMultipler;
+    private bool flapRequested = false;
 
     // Tilt variables
     [Header("Tilt Config")]
@@ -39,13 +40,21 @@ public class PlayerController : MonoBehaviour
     {
         if (inputManager.FlapActionTriggered())
         {
-            Flap();
+            flapRequested = true;
             isTiltingUpwards = true;
         }
 
         HandleTilt();
     }
 
+    private void FixedUpdate()
+    {
+        if (flapRequested)
+        {
+            Flap();
+            flapRequested = false;
+        }
+    }
 
     private void Flap()
     {
