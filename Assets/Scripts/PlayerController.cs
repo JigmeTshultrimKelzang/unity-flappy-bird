@@ -4,17 +4,16 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    // Other objects
     [SerializeField] private InputManager inputManager;
     [SerializeField] private GameObject playerModel;
 
-
-    private Rigidbody rb;
-
+    // Flap variables
     [Header("Flap Config")]
     [SerializeField] private float flapForce;
     [SerializeField] private float gravityMultipler;
 
-    // Tilt values
+    // Tilt variables
     [Header("Tilt Config")]
     [SerializeField] private float tiltUpSpeed;
     [SerializeField] private float tiltDownSpeed;
@@ -24,6 +23,9 @@ public class PlayerController : MonoBehaviour
     private bool isTiltingUpwards;
     private Quaternion tiltUpQuaternion;
     private Quaternion tiltDownQuaternion;
+
+    // Components
+    private Rigidbody rb;
 
     private void Start()
     {
