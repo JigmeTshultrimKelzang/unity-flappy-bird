@@ -1,18 +1,35 @@
+using System.Runtime.CompilerServices;
+using TreeEditor;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private InputManager inputManager;
+    [SerializeField] private GameObject playerModel;
+
 
     private Rigidbody rb;
 
-    [Header("Movement Config")]
+    [Header("Flap Config")]
     [SerializeField] private float flapForce;
     [SerializeField] private float gravityMultipler;
+
+    // Tilt values
+    [Header("Tilt Config")]
+    [SerializeField] private float tiltUpSpeed;
+    [SerializeField] private float tiltDownSpeed;
+    [SerializeField] private Vector3 tiltUpAngle;
+    [SerializeField] private Vector3 tiltDownAngle;
+    [SerializeField] private float tiltUpCompletionAngle;
+    private bool isTiltingUpwards;
+    private Quaternion tiltUpQuaternion;
+    private Quaternion tiltDownQuaternion;
 
     private void Start()
     {
         rb = GetComponentInChildren<Rigidbody>();
+        tiltUpQuaternion = Quaternion.Euler(tiltUpAngle);
+        tiltDownQuaternion = Quaternion.Euler(tiltDownAngle);
         Physics.gravity *= gravityMultipler;
     }
 
@@ -20,8 +37,44 @@ public class PlayerController : MonoBehaviour
     {
         if (inputManager.FlapActionTriggered())
         {
-            rb.linearVelocity = Vector3.zero;
-            rb.AddForce(Vector3.up * flapForce, ForceMode.Impulse);
+            Flap();
+            isTiltingUpwards = true;
         }
+
+        HandleTilt();
+    }
+
+
+    private void Flap()
+    {
+        rb.linearVelocity = Vector3.zero;
+        rb.AddForce(Vector3.up * flapForce, ForceMode.Impulse);
+    }
+
+
+    private void HandleTilt()
+    {
+        if (isTiltingUpwards)
+        {
+            SmoothTilt(tiltUpQuaternion, tiltUpSpeed);
+            if (Quaternion.Angle(playerModel.transform.rotation, tiltUpQuaternion) < tiltUpCompletionAngle)
+            {
+                isTiltingUpwards = false;
+            }
+        }
+        else
+        {
+            SmoothTilt(tiltDownQuaternion, tiltDownSpeed);
+        }
+    }
+
+
+    private void SmoothTilt(Quaternion targetQuaternion, float tiltSpeed)
+    {
+        playerModel.transform.rotation = Quaternion.Lerp(
+                playerModel.transform.rotation,
+                targetQuaternion,
+                tiltSpeed * Time.deltaTime
+                );
     }
 }
