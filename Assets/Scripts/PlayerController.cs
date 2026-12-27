@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-using TreeEditor;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
