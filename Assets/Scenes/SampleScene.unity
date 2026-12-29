@@ -572,7 +572,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   inputManager: {fileID: 2106353567}
   playerModel: {fileID: 42747678}
-  flapForce: 8
+  flapForce: 11
   gravityMultipler: 2
   tiltUpSpeed: 15
   tiltDownSpeed: 2
