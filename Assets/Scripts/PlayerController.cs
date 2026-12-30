@@ -5,6 +5,7 @@ public class PlayerController : MonoBehaviour
     // Other objects
     [SerializeField] private InputManager inputManager;
     [SerializeField] private GameObject playerModel;
+    [SerializeField] private GameOverManager gameOverManager;
 
     // Flap variables
     [Header("Flap Config")]
@@ -36,13 +37,20 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (inputManager.FlapActionTriggered())
+        if (!gameOverManager.GetGameIsOver())
         {
-            flapRequested = true;
-            isTiltingUpwards = true;
-        }
+            if (inputManager.FlapActionTriggered())
+            {
+                flapRequested = true;
+                isTiltingUpwards = true;
+            }
 
-        HandleTilt();
+            HandleTilt();
+        }
+        else
+        {
+            rb.constraints = RigidbodyConstraints.FreezePositionY;
+        }
     }
 
     private void FixedUpdate()

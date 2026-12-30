@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3123408356668987}
   - component: {fileID: 806209636622048263}
   - component: {fileID: 5029555160694980841}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: UpperPipe
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 4375320755123253074}
   - component: {fileID: 154846302941000786}
   - component: {fileID: 2254618345627682484}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LowerPipe
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -193,7 +193,7 @@ GameObject:
   - component: {fileID: -1708806314677053382}
   - component: {fileID: 8686523971609768595}
   - component: {fileID: 996795315687938157}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Pipe1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -4,10 +4,18 @@ public class MoveLeft : MonoBehaviour
 {
 
     [SerializeField] private float moveSpeed;
+    private GameOverManager gameOverManager;
 
-    // Update is called once per frame
+    private void Start()
+    {
+        gameOverManager = FindAnyObjectByType<GameOverManager>();
+    }
+
     void Update()
     {
-        transform.Translate(Vector3.left * Time.deltaTime * moveSpeed);
+        if (!gameOverManager.GetGameIsOver())
+        {
+            transform.Translate(Vector3.left * Time.deltaTime * moveSpeed);
+        }
     }
 }
