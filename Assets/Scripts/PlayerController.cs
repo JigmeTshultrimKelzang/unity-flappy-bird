@@ -23,12 +23,26 @@ public class PlayerController : MonoBehaviour
     private Quaternion tiltUpQuaternion;
     private Quaternion tiltDownQuaternion;
 
+    // Sound variables
+    [Header("Sound Config")]
+    [SerializeField] private AudioClip flapSound;
+    [SerializeField] private float flapVolume;
+    [SerializeField] private AudioClip crashSound;
+    [SerializeField] private float crashVolume;
+    [SerializeField] private float minPitch;
+    [SerializeField] private float maxPitch;
+    private bool crashSoundPlayed = false;
+
     // Components
     private Rigidbody rb;
+    private AudioSource audioSource;
 
     private void Start()
     {
-        rb = GetComponentInChildren<Rigidbody>();
+        // Get components
+        rb = GetComponent<Rigidbody>();
+        audioSource = GetComponent<AudioSource>();
+
         tiltUpQuaternion = Quaternion.Euler(tiltUpAngle);
         tiltDownQuaternion = Quaternion.Euler(tiltDownAngle);
         Physics.gravity *= gravityMultipler;
@@ -42,12 +56,20 @@ public class PlayerController : MonoBehaviour
             {
                 flapRequested = true;
                 isTiltingUpwards = true;
+
+                audioSource.pitch = Random.Range(minPitch, maxPitch);
+                audioSource.PlayOneShot(flapSound, flapVolume);
             }
 
             HandleTilt();
         }
         else
         {
+            if (!crashSoundPlayed)
+            {
+                crashSoundPlayed = true;
+                audioSource.PlayOneShot(crashSound, crashVolume);
+            }
             rb.constraints = RigidbodyConstraints.FreezePositionY;
         }
     }

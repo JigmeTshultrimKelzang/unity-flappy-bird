@@ -17,7 +17,7 @@ public class ScrollBackground : MonoBehaviour
         if (!gameOverManager.GetGameIsOver())
         {
             float xOffset = (Time.deltaTime * scrollSpeed);
-            Vector2 newOffset = new Vector2(meshRenderer.material.mainTextureOffset.x + xOffset, 0);
+            Vector2 newOffset = new Vector2(meshRenderer.material.mainTextureOffset.x + xOffset, meshRenderer.material.mainTextureOffset.y);
             meshRenderer.material.mainTextureOffset = newOffset;
         }
     }
