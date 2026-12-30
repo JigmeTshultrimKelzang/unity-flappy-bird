@@ -4,7 +4,6 @@ public class PlayerController : MonoBehaviour
 {
     // Other objects
     [SerializeField] private InputManager inputManager;
-    [SerializeField] private GameObject playerModel;
     [SerializeField] private GameOverManager gameOverManager;
 
     // Flap variables
@@ -74,7 +73,7 @@ public class PlayerController : MonoBehaviour
         if (isTiltingUpwards)
         {
             SmoothTilt(tiltUpQuaternion, tiltUpSpeed);
-            if (Quaternion.Angle(playerModel.transform.rotation, tiltUpQuaternion) < tiltUpCompletionAngle)
+            if (Quaternion.Angle(transform.rotation, tiltUpQuaternion) < tiltUpCompletionAngle)
             {
                 isTiltingUpwards = false;
             }
@@ -88,8 +87,8 @@ public class PlayerController : MonoBehaviour
 
     private void SmoothTilt(Quaternion targetQuaternion, float tiltSpeed)
     {
-        playerModel.transform.rotation = Quaternion.Lerp(
-                playerModel.transform.rotation,
+        transform.rotation = Quaternion.Lerp(
+                transform.rotation,
                 targetQuaternion,
                 tiltSpeed * Time.deltaTime
                 );
