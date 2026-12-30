@@ -7,7 +7,6 @@ public class HandlePlayerCollisions : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("trigger event fired");
         if ((triggerLayers.value & (1 << other.gameObject.layer)) != 0)
         {
             gameOverManager.SetGameIsOver(true);
