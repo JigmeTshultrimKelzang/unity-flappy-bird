@@ -1161,7 +1161,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   inputManager: {fileID: 2106353567}
-  idleFlapTriggerObject: {fileID: 0}
+  idleFlapTriggerObject: {fileID: 2068242656}
   flapForce: 11
   gravityMultipler: 2
   tiltUpSpeed: 15
