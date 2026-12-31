@@ -4,7 +4,6 @@ public class PlayerController : MonoBehaviour
 {
     // Other objects
     [SerializeField] private InputManager inputManager;
-    [SerializeField] private GameOverManager gameOverManager;
 
     // Flap variables
     [Header("Flap Config")]
@@ -50,7 +49,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (!gameOverManager.GetGameIsOver())
+        if (GameManager.Instance.GameIsRunning())
         {
             if (inputManager.FlapActionTriggered())
             {

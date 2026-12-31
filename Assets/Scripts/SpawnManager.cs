@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class SpawnManager : MonoBehaviour
 {
-    [SerializeField] private GameOverManager gameOverManager;
-
     [Header("Spawn Config")]
     [SerializeField] private GameObject[] objectPrefabs;
     [SerializeField] private GameObject spawnPoint;
@@ -19,7 +17,7 @@ public class SpawnManager : MonoBehaviour
 
     private IEnumerator SpawnRandomObject()
     {
-        while (!gameOverManager.GetGameIsOver())
+        while (GameManager.Instance.GameIsRunning())
         {
             yield return new WaitForSeconds(Random.Range(minSpawnTime, maxSpawnTime));
             int objectIndex = Random.Range(0, objectPrefabs.Length);
