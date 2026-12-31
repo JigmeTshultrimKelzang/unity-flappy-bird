@@ -17,11 +17,15 @@ public class SpawnManager : MonoBehaviour
 
     private IEnumerator SpawnRandomObject()
     {
-        while (GameManager.Instance.GameIsRunning())
+        while (true)
         {
             yield return new WaitForSeconds(Random.Range(minSpawnTime, maxSpawnTime));
-            int objectIndex = Random.Range(0, objectPrefabs.Length);
-            Instantiate(objectPrefabs[objectIndex], spawnPoint.transform.position, objectPrefabs[objectIndex].transform.rotation);
+
+            if (GameManager.Instance.GameIsRunning())
+            {
+                int objectIndex = Random.Range(0, objectPrefabs.Length);
+                Instantiate(objectPrefabs[objectIndex], spawnPoint.transform.position, objectPrefabs[objectIndex].transform.rotation);
+            }
         }
-}
+    }
 }

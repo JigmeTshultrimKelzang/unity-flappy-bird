@@ -15,7 +15,7 @@ public class HandlePlayerCollisions : MonoBehaviour
     {
         if ((triggerLayers.value & (1 << other.gameObject.layer)) != 0)
         {
-            playerController.Die();
+            playerController.SetIsAlive(false);
             GameManager.Instance.EndGame();
         } else if ((idleFlapTriggerLayer.value & (1 << other.gameObject.layer)) != 0)
         {

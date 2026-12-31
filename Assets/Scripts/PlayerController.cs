@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -126,11 +127,29 @@ public class PlayerController : MonoBehaviour
                 );
     }
 
-    public void Die()
+    public void SetIsAlive(bool boolean)
     {
-        isAlive = false;
-        audioSource.PlayOneShot(crashSound, crashVolume);
-        rb.constraints = RigidbodyConstraints.FreezePositionY;
+        if (boolean)
+        {
+            isAlive = boolean;
+            rb.constraints = ~RigidbodyConstraints.FreezePositionY;
+            MoveLeft[] obstacles = FindObjectsByType<MoveLeft>();
+            foreach (MoveLeft obstacle in obstacles)
+            {
+                Destroy(obstacle.gameObject);
+            }
+        }
+        else
+        {
+            isAlive = false;
+            audioSource.PlayOneShot(crashSound, crashVolume);
+            rb.constraints = RigidbodyConstraints.FreezePositionY;
+        }
+    }
+
+    public bool IsPlayerAlive()
+    {
+        return isAlive;
     }
 
     public void RequestFlap()
