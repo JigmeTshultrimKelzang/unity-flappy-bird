@@ -137,4 +137,9 @@ public class PlayerController : MonoBehaviour
     {
         flapRequested = true;
     }
+
+    public bool IsIdle()
+    {
+        return isIdle;
+    }
 }
