@@ -5,6 +5,9 @@ public class PlayerController : MonoBehaviour
     // Other objects
     [SerializeField] private InputManager inputManager;
 
+    // Idle flap variables
+    [SerializeField] private GameObject idleFlapTriggerObject;
+
     // Flap variables
     [Header("Flap Config")]
     [SerializeField] private float flapForce;
@@ -30,11 +33,14 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float crashVolume;
     [SerializeField] private float minPitch;
     [SerializeField] private float maxPitch;
-    private bool crashSoundPlayed = false;
 
     // Components
     private Rigidbody rb;
     private AudioSource audioSource;
+
+    // Player State
+    private bool isAlive = true;
+    private bool isIdle = true;
 
     private void Start()
     {
@@ -49,27 +55,28 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.Instance.GameIsRunning())
+        HandleTilt();
+
+        if (GameManager.Instance.GameIsRunning() && isAlive)
         {
+            isIdle = false;
             if (inputManager.FlapActionTriggered())
             {
                 flapRequested = true;
-                isTiltingUpwards = true;
-
-                audioSource.pitch = Random.Range(minPitch, maxPitch);
-                audioSource.PlayOneShot(flapSound, flapVolume);
             }
+        }
+        else if (!GameManager.Instance.GameIsRunning() && isAlive)
+        {
+            isIdle = true;
+        }
 
-            HandleTilt();
+        if (isIdle)
+        {
+            idleFlapTriggerObject.SetActive(true);
         }
         else
         {
-            if (!crashSoundPlayed)
-            {
-                crashSoundPlayed = true;
-                audioSource.PlayOneShot(crashSound, crashVolume);
-            }
-            rb.constraints = RigidbodyConstraints.FreezePositionY;
+            idleFlapTriggerObject.SetActive(false);
         }
     }
 
@@ -84,8 +91,12 @@ public class PlayerController : MonoBehaviour
 
     private void Flap()
     {
+        isTiltingUpwards = true;
         rb.linearVelocity = Vector3.zero;
         rb.AddForce(Vector3.up * flapForce, ForceMode.Impulse);
+
+        audioSource.pitch = Random.Range(minPitch, maxPitch);
+        audioSource.PlayOneShot(flapSound, flapVolume);
     }
 
 
@@ -113,5 +124,17 @@ public class PlayerController : MonoBehaviour
                 targetQuaternion,
                 tiltSpeed * Time.deltaTime
                 );
+    }
+
+    public void Die()
+    {
+        isAlive = false;
+        audioSource.PlayOneShot(crashSound, crashVolume);
+        rb.constraints = RigidbodyConstraints.FreezePositionY;
+    }
+
+    public void RequestFlap()
+    {
+        flapRequested = true;
     }
 }

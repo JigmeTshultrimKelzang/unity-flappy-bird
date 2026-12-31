@@ -1,0 +1,401 @@
+{
+  "pack": "Pocket Panels: Oak & Cream",
+  "license": "CC0-1.0",
+  "image": "pocket-panels-oak-cream-sheet.png",
+  "scale": 1,
+  "width": 160,
+  "height": 148,
+  "note": "All coordinates are for the 1x sheet. For parts/2x and parts/4x multiply x, y, w, h and every slice margin by 2 or 4.",
+  "slice_order": "left, top, right, bottom (pixels from each edge that must not stretch)",
+  "bar_fill_offset_in_frame": {
+    "x": 2,
+    "y": 2
+  },
+  "palette": [
+    "#2a1b14",
+    "#4a2f21",
+    "#6b4430",
+    "#93603e",
+    "#bb8557",
+    "#dcae78",
+    "#d5bc93",
+    "#eadab6",
+    "#f8efda",
+    "#8a2c2a",
+    "#c4493c",
+    "#e57f5f",
+    "#3d6a3b",
+    "#74a65a",
+    "#e9bb4c",
+    "#a59d90"
+  ],
+  "sprites": [
+    {
+      "name": "panel_window",
+      "x": 2,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "file": "parts/1x/panel_window.png",
+      "slice": {
+        "left": 8,
+        "top": 8,
+        "right": 8,
+        "bottom": 8
+      }
+    },
+    {
+      "name": "panel_dialog",
+      "x": 36,
+      "y": 2,
+      "w": 24,
+      "h": 24,
+      "file": "parts/1x/panel_dialog.png",
+      "slice": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 6
+      }
+    },
+    {
+      "name": "panel_tooltip",
+      "x": 62,
+      "y": 2,
+      "w": 12,
+      "h": 12,
+      "file": "parts/1x/panel_tooltip.png",
+      "slice": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      }
+    },
+    {
+      "name": "panel_inset",
+      "x": 76,
+      "y": 2,
+      "w": 12,
+      "h": 12,
+      "file": "parts/1x/panel_inset.png",
+      "slice": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      }
+    },
+    {
+      "name": "slot_inventory",
+      "x": 90,
+      "y": 2,
+      "w": 20,
+      "h": 20,
+      "file": "parts/1x/slot_inventory.png",
+      "slice": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      }
+    },
+    {
+      "name": "slot_inventory_selected",
+      "x": 112,
+      "y": 2,
+      "w": 20,
+      "h": 20,
+      "file": "parts/1x/slot_inventory_selected.png",
+      "slice": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      }
+    },
+    {
+      "name": "icon_frame",
+      "x": 134,
+      "y": 2,
+      "w": 24,
+      "h": 24,
+      "file": "parts/1x/icon_frame.png",
+      "slice": {
+        "left": 5,
+        "top": 5,
+        "right": 5,
+        "bottom": 5
+      }
+    },
+    {
+      "name": "icon_frame_selected",
+      "x": 2,
+      "y": 36,
+      "w": 24,
+      "h": 24,
+      "file": "parts/1x/icon_frame_selected.png",
+      "slice": {
+        "left": 5,
+        "top": 5,
+        "right": 5,
+        "bottom": 5
+      }
+    },
+    {
+      "name": "button_small_normal",
+      "x": 28,
+      "y": 36,
+      "w": 20,
+      "h": 14,
+      "file": "parts/1x/button_small_normal.png",
+      "slice": {
+        "left": 4,
+        "top": 3,
+        "right": 4,
+        "bottom": 4
+      }
+    },
+    {
+      "name": "button_small_pressed",
+      "x": 50,
+      "y": 36,
+      "w": 20,
+      "h": 14,
+      "file": "parts/1x/button_small_pressed.png",
+      "slice": {
+        "left": 4,
+        "top": 3,
+        "right": 4,
+        "bottom": 4
+      }
+    },
+    {
+      "name": "button_small_disabled",
+      "x": 72,
+      "y": 36,
+      "w": 20,
+      "h": 14,
+      "file": "parts/1x/button_small_disabled.png",
+      "slice": {
+        "left": 4,
+        "top": 3,
+        "right": 4,
+        "bottom": 4
+      }
+    },
+    {
+      "name": "button_medium_normal",
+      "x": 94,
+      "y": 36,
+      "w": 40,
+      "h": 18,
+      "file": "parts/1x/button_medium_normal.png",
+      "slice": {
+        "left": 4,
+        "top": 3,
+        "right": 4,
+        "bottom": 4
+      }
+    },
+    {
+      "name": "button_medium_pressed",
+      "x": 2,
+      "y": 62,
+      "w": 40,
+      "h": 18,
+      "file": "parts/1x/button_medium_pressed.png",
+      "slice": {
+        "left": 4,
+        "top": 3,
+        "right": 4,
+        "bottom": 4
+      }
+    },
+    {
+      "name": "button_medium_disabled",
+      "x": 44,
+      "y": 62,
+      "w": 40,
+      "h": 18,
+      "file": "parts/1x/button_medium_disabled.png",
+      "slice": {
+        "left": 4,
+        "top": 3,
+        "right": 4,
+        "bottom": 4
+      }
+    },
+    {
+      "name": "button_large_normal",
+      "x": 86,
+      "y": 62,
+      "w": 64,
+      "h": 22,
+      "file": "parts/1x/button_large_normal.png",
+      "slice": {
+        "left": 4,
+        "top": 3,
+        "right": 4,
+        "bottom": 4
+      }
+    },
+    {
+      "name": "button_large_pressed",
+      "x": 2,
+      "y": 86,
+      "w": 64,
+      "h": 22,
+      "file": "parts/1x/button_large_pressed.png",
+      "slice": {
+        "left": 4,
+        "top": 3,
+        "right": 4,
+        "bottom": 4
+      }
+    },
+    {
+      "name": "button_large_disabled",
+      "x": 68,
+      "y": 86,
+      "w": 64,
+      "h": 22,
+      "file": "parts/1x/button_large_disabled.png",
+      "slice": {
+        "left": 4,
+        "top": 3,
+        "right": 4,
+        "bottom": 4
+      }
+    },
+    {
+      "name": "bar_frame",
+      "x": 2,
+      "y": 110,
+      "w": 48,
+      "h": 10,
+      "file": "parts/1x/bar_frame.png",
+      "slice": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      }
+    },
+    {
+      "name": "bar_fill_health",
+      "x": 52,
+      "y": 110,
+      "w": 44,
+      "h": 6,
+      "file": "parts/1x/bar_fill_health.png",
+      "slice": {
+        "left": 1,
+        "top": 3,
+        "right": 1,
+        "bottom": 2
+      }
+    },
+    {
+      "name": "bar_fill_progress",
+      "x": 98,
+      "y": 110,
+      "w": 44,
+      "h": 6,
+      "file": "parts/1x/bar_fill_progress.png",
+      "slice": {
+        "left": 1,
+        "top": 3,
+        "right": 1,
+        "bottom": 2
+      }
+    },
+    {
+      "name": "bar_fill_xp",
+      "x": 2,
+      "y": 122,
+      "w": 44,
+      "h": 6,
+      "file": "parts/1x/bar_fill_xp.png",
+      "slice": {
+        "left": 1,
+        "top": 3,
+        "right": 1,
+        "bottom": 2
+      }
+    },
+    {
+      "name": "checkbox_off",
+      "x": 48,
+      "y": 122,
+      "w": 10,
+      "h": 10,
+      "file": "parts/1x/checkbox_off.png",
+      "slice": null
+    },
+    {
+      "name": "checkbox_on",
+      "x": 60,
+      "y": 122,
+      "w": 10,
+      "h": 10,
+      "file": "parts/1x/checkbox_on.png",
+      "slice": null
+    },
+    {
+      "name": "radio_off",
+      "x": 72,
+      "y": 122,
+      "w": 10,
+      "h": 10,
+      "file": "parts/1x/radio_off.png",
+      "slice": null
+    },
+    {
+      "name": "radio_on",
+      "x": 84,
+      "y": 122,
+      "w": 10,
+      "h": 10,
+      "file": "parts/1x/radio_on.png",
+      "slice": null
+    },
+    {
+      "name": "slider_track",
+      "x": 96,
+      "y": 122,
+      "w": 32,
+      "h": 6,
+      "file": "parts/1x/slider_track.png",
+      "slice": {
+        "left": 3,
+        "top": 2,
+        "right": 3,
+        "bottom": 2
+      }
+    },
+    {
+      "name": "slider_fill",
+      "x": 2,
+      "y": 134,
+      "w": 32,
+      "h": 6,
+      "file": "parts/1x/slider_fill.png",
+      "slice": {
+        "left": 3,
+        "top": 2,
+        "right": 3,
+        "bottom": 2
+      }
+    },
+    {
+      "name": "slider_knob",
+      "x": 36,
+      "y": 134,
+      "w": 8,
+      "h": 12,
+      "file": "parts/1x/slider_knob.png",
+      "slice": null
+    }
+  ]
+}

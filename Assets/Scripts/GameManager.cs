@@ -5,7 +5,7 @@ public class GameManager : MonoBehaviour
 {
 
     public static GameManager Instance { get; private set; }
-    private bool gameRunning = true;
+    private bool gameRunning = false;
 
     private void Awake()
     {
